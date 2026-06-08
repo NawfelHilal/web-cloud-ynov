@@ -1,14 +1,20 @@
-import React, { useState, useEffect } from 'react';
-import {
-  View, Text, TextInput, StyleSheet, SafeAreaView,
-  Pressable, KeyboardAvoidingView, Platform, ActivityIndicator, ScrollView,
-} from 'react-native';
-import { useLocalSearchParams, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { auth } from '../../../auth/firebaseConfig';
+import { router, useLocalSearchParams } from 'expo-router';
 import { onAuthStateChanged } from 'firebase/auth';
-import { addComment } from '../../../firebase/add_comment_data';
+import { useEffect, useState } from 'react';
+import {
+    ActivityIndicator,
+    KeyboardAvoidingView, Platform,
+    Pressable,
+    SafeAreaView,
+    ScrollView,
+    StyleSheet,
+    Text, TextInput,
+    View,
+} from 'react-native';
 import Toast from 'react-native-toast-message';
+import { auth } from '../../../auth/firebaseConfig';
+import { addComment } from '../../../firebase/add_comment_data';
 
 const STAR_LABELS = ['', 'Mauvais', 'Bof', 'Bien', 'Très bien', 'Excellent !'];
 
@@ -133,8 +139,8 @@ export default function NewReviewPage() {
             <Text style={styles.suggestionsTitle}>💡 Idées pour votre avis :</Text>
             <Text style={styles.suggestionsText}>
               • Avez-vous testé la recette ?{'\n'}
-              • Qu'est-ce que vous avez changé ?{'\n'}
-              • Proposez une variante d'ingrédient !
+              • Qu&apos;est-ce que vous avez changé ?{'\n'}
+              • Proposez une variante d&apos;ingrédient !
             </Text>
           </View>
 

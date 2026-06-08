@@ -1,7 +1,7 @@
-import React from 'react';
-import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { Link, usePathname } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { Link, usePathname } from 'expo-router';
+import React from 'react';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -9,6 +9,7 @@ export default function Navbar() {
   const navItems = [
     { name: 'Accueil', path: '/', icon: 'home-outline', activeIcon: 'home' },
     { name: 'Recettes', path: '/blog', icon: 'restaurant-outline', activeIcon: 'restaurant' },
+    { name: 'Favoris', path: '/favorites', icon: 'bookmark-outline', activeIcon: 'bookmark' },
     { name: 'Connexion', path: '/connexion', icon: 'log-in-outline', activeIcon: 'log-in' },
     { name: 'Profil', path: '/profil', icon: 'person-outline', activeIcon: 'person' },
   ];

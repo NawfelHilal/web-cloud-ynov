@@ -1,13 +1,23 @@
-import React, { useState, useEffect } from 'react';
-import {
-  View, Text, StyleSheet, SafeAreaView, FlatList,
-  Pressable, ActivityIndicator, Image, RefreshControl, ScrollView, Dimensions, Alert, TextInput,
-} from 'react-native';
-import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { auth, db } from '../auth/firebaseConfig';
+import { Link } from 'expo-router';
 import { onAuthStateChanged } from 'firebase/auth';
-import { collection, query, orderBy, limit, onSnapshot } from 'firebase/firestore';
+import { collection, limit, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { useEffect, useState } from 'react';
+import {
+    ActivityIndicator,
+    Dimensions,
+    FlatList,
+    Image,
+    Pressable,
+    RefreshControl,
+    SafeAreaView,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
+} from 'react-native';
+import { auth, db } from '../auth/firebaseConfig';
 
 export default function RecipesPage() {
   const [user, setUser] = useState(null);

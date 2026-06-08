@@ -1,23 +1,23 @@
-import React, { useEffect, useState } from 'react';
-import {
-  Text,
-  View,
-  StyleSheet,
-  SafeAreaView,
-  Pressable,
-  ScrollView,
-  TextInput,
-  ActivityIndicator,
-  Image,
-} from 'react-native';
-import { Link, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { onAuthStateChanged, updateProfile } from 'firebase/auth';
 import * as ImagePicker from 'expo-image-picker';
+import { Link, router } from 'expo-router';
+import { onAuthStateChanged, updateProfile } from 'firebase/auth';
+import { useEffect, useState } from 'react';
+import {
+    ActivityIndicator,
+    Image,
+    Pressable,
+    SafeAreaView,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TextInput,
+    View,
+} from 'react-native';
+import Toast from 'react-native-toast-message';
+import { updateUserPhotoUrl } from '../auth/auth_update_photo_url';
 import { auth } from '../auth/firebaseConfig';
 import { uploadToFirebase } from '../auth/storage_upload_file';
-import { updateUserPhotoUrl } from '../auth/auth_update_photo_url';
-import Toast from 'react-native-toast-message';
 
 // Map provider ID to readable label + color + icon
 const PROVIDER_META = {
@@ -374,7 +374,7 @@ export default function Profil() {
         <Link href="/" asChild>
           <Pressable style={styles.homeButton}>
             <Ionicons name="home-outline" size={18} color="#94A3B8" style={{ marginRight: 6 }} />
-            <Text style={styles.homeButtonText}>Retour à l'accueil</Text>
+            <Text style={styles.homeButtonText}>Retour à l&apos;accueil</Text>
           </Pressable>
         </Link>
 
