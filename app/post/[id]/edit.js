@@ -1,21 +1,27 @@
-import React, { useState, useEffect } from 'react';
-import {
-  View, Text, TextInput, StyleSheet, SafeAreaView,
-  Pressable, ScrollView, KeyboardAvoidingView, Platform,
-  ActivityIndicator, Image, Alert,
-} from 'react-native';
-import { useLocalSearchParams, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { auth, db } from '../../../auth/firebaseConfig';
-import { onAuthStateChanged } from 'firebase/auth';
-import { doc, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import * as ImagePicker from 'expo-image-picker';
-import { uploadRecipePhoto } from '../../../firebase/add_recipe_data';
+import { router, useLocalSearchParams } from 'expo-router';
+import { onAuthStateChanged } from 'firebase/auth';
+import { doc, getDoc, serverTimestamp, updateDoc } from 'firebase/firestore';
+import { useEffect, useState } from 'react';
+import {
+    ActivityIndicator,
+    Alert,
+    Image,
+    KeyboardAvoidingView, Platform,
+    Pressable,
+    SafeAreaView,
+    ScrollView,
+    StyleSheet,
+    Text, TextInput,
+    View,
+} from 'react-native';
 import Toast from 'react-native-toast-message';
+import { auth, db } from '../../../auth/firebaseConfig';
+import { uploadRecipePhoto } from '../../../firebase/add_recipe_data';
 
 export default function EditRecipePage() {
   const { id } = useLocalSearchParams();
-  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
@@ -29,7 +35,6 @@ export default function EditRecipePage() {
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (u) => {
       if (!u) { router.replace('/connexion'); return; }
-      setUser(u);
 
       const snap = await getDoc(doc(db, 'recipes', id));
       if (!snap.exists() || snap.data().authorId !== u.uid) {

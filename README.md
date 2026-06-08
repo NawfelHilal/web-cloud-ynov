@@ -4,6 +4,8 @@
 
 Projet de groupe réalisé dans le cadre du cours "Dev pour le Cloud" — M2 Ynov.
 
+Projet réalisé par Nawfel Hilal, Nadjide Omar et Adam Labbane.
+
 ## 🔗 Lien de l'application (GitHub Pages)
 **[https://nawfelhilal.github.io/web-cloud-ynov/](https://nawfelhilal.github.io/web-cloud-ynov/)**
 

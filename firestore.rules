@@ -19,6 +19,14 @@ service cloud.firestore {
       return isAuth() && request.resource.data.authorId == request.auth.uid;
     }
 
+    // Autorise uniquement la mise à jour des compteurs d'une recette par un utilisateur connecté
+    function isRecipeCounterUpdate() {
+      return isAuth()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['favoriteCount', 'commentCount'])
+        && request.resource.data.favoriteCount >= 0
+        && request.resource.data.commentCount >= 0;
+    }
+
     // ---------- Collection : recipes ----------
     match /recipes/{recipeId} {
       // Lecture publique pour les utilisateurs connectés
@@ -27,8 +35,9 @@ service cloud.firestore {
       // Création : autorisée si l'auteur déclare son propre UID
       allow create: if isCreator();
 
-      // Mise à jour / suppression : réservée au créateur
-      allow update, delete: if isOwner();
+      // Mise à jour complète réservée à l'auteur, sauf les compteurs qui peuvent être ajustés par les utilisateurs connectés
+      allow update: if isOwner() || isRecipeCounterUpdate();
+      allow delete: if isOwner();
 
       // ---------- Sous-collection : comments ----------
       match /comments/{commentId} {

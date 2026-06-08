@@ -1,13 +1,13 @@
-import React, { useState } from "react";
-import { StyleSheet, Text, View, TextInput, Pressable, SafeAreaView, ActivityIndicator, ScrollView } from "react-native";
-import { signin } from "../auth/signin_password";
-import { signinWithGithub } from "../auth/github_signin_popup";
-import { signInWithFacebook } from "../auth/auth_facebook_signin_popup";
-import { loginAnonymously } from "../auth/auth_anonymous";
-import { setupRecaptcha, sendOtp, confirmOtp } from "../auth/auth_phone";
-import { Link, router } from "expo-router";
 import { Ionicons } from '@expo/vector-icons';
+import { Link, router } from "expo-router";
+import { useState } from "react";
+import { ActivityIndicator, Pressable, SafeAreaView, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import Toast from 'react-native-toast-message';
+import { loginAnonymously } from "../auth/auth_anonymous";
+import { signInWithFacebook } from "../auth/auth_facebook_signin_popup";
+import { confirmOtp, sendOtp, setupRecaptcha } from "../auth/auth_phone";
+import { signinWithGithub } from "../auth/github_signin_popup";
+import { signin } from "../auth/signin_password";
 
 export default function Connexion() {
   const [email, onChangeEmail] = useState("");
@@ -85,7 +85,7 @@ export default function Connexion() {
       await confirmOtp(verificationId, otp);
       Toast.show({ type: 'success', text1: 'Vérifié', text2: 'Connexion réussie' });
       router.replace('/profil');
-    } catch (e) {
+    } catch (_error) {
       Toast.show({ type: 'error', text1: 'Erreur', text2: 'Code invalide' });
     } finally {
       setLoading(false);

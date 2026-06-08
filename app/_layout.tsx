@@ -1,13 +1,13 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import Toast from 'react-native-toast-message';
-import 'react-native-reanimated';
-import { View, StyleSheet, Platform } from 'react-native';
-import Navbar from '../components/Navbar';
-import { useEffect, useRef } from 'react';
-import { auth } from '../auth/firebaseConfig';
 import { onAuthStateChanged } from 'firebase/auth';
+import { useEffect, useRef } from 'react';
+import { Platform, StyleSheet, View } from 'react-native';
+import 'react-native-reanimated';
+import Toast from 'react-native-toast-message';
+import { auth } from '../auth/firebaseConfig';
+import Navbar from '../components/Navbar';
 import { savePushToken } from '../firebase/push_notifications';
 
 import { useColorScheme } from '../hooks/use-color-scheme';
@@ -45,7 +45,7 @@ async function registerForPushNotifications(): Promise<string | null> {
       projectId: 'd3e6cdae-fc8d-443d-a4af-713cd46fd93e',
     });
     return tokenData.data;
-  } catch (_) {
+  } catch {
     return null;
   }
 }
@@ -80,6 +80,7 @@ export default function RootLayout() {
             <Stack.Screen name="inscription" />
             <Stack.Screen name="profil" options={{ headerShown: true, title: "Mon Profil" }} />
             <Stack.Screen name="blog" />
+            <Stack.Screen name="favorites" />
             <Stack.Screen name="new-post" />
             <Stack.Screen name="post/[id]/index" />
             <Stack.Screen name="post/[id]/new-comment" />

@@ -1,18 +1,25 @@
-import React, { useState, useEffect } from 'react';
-import {
-  View, Text, StyleSheet, SafeAreaView, ScrollView,
-  Pressable, ActivityIndicator, Image, RefreshControl,
-  Alert, Dimensions, Modal, Platform,
-} from 'react-native';
-import { useLocalSearchParams, router, Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { auth, db } from '../../../auth/firebaseConfig';
+import { Link, router, useLocalSearchParams } from 'expo-router';
 import { onAuthStateChanged } from 'firebase/auth';
-import { doc, collection, query, orderBy, onSnapshot } from 'firebase/firestore';
-import { toggleFavorite, checkFavorite } from '../../../firebase/toggle_favorite';
-import { deleteRecipe } from '../../../firebase/delete_recipe';
-import { deleteComment } from '../../../firebase/delete_comment';
+import { collection, doc, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { useEffect, useState } from 'react';
+import {
+    ActivityIndicator,
+    Alert, Dimensions,
+    Image,
+    Modal, Platform,
+    Pressable,
+    RefreshControl,
+    SafeAreaView, ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from 'react-native';
 import Toast from 'react-native-toast-message';
+import { auth, db } from '../../../auth/firebaseConfig';
+import { deleteComment } from '../../../firebase/delete_comment';
+import { deleteRecipe } from '../../../firebase/delete_recipe';
+import { checkFavorite, toggleFavorite } from '../../../firebase/toggle_favorite';
 
 const { width: SCREEN_W } = Dimensions.get('window');
 const GALLERY_COLS = 4;
@@ -368,7 +375,7 @@ export default function RecipeDetailPage() {
               ))}
             </View>
 
-            <Text style={styles.galleryHint}>Appuyez sur une photo pour l'agrandir</Text>
+            <Text style={styles.galleryHint}>Appuyez sur une photo pour l&apos;agrandir</Text>
           </View>
         )}
 

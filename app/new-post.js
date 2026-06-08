@@ -1,19 +1,25 @@
-import React, { useState, useEffect } from 'react';
-import {
-  View, Text, TextInput, StyleSheet, SafeAreaView,
-  Pressable, ScrollView, KeyboardAvoidingView, Platform,
-  ActivityIndicator, Image, Alert,
-} from 'react-native';
-import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { auth } from '../auth/firebaseConfig';
-import { onAuthStateChanged } from 'firebase/auth';
 import * as ImagePicker from 'expo-image-picker';
-import { addRecipe } from '../firebase/add_recipe_data';
+import { router } from 'expo-router';
+import { onAuthStateChanged } from 'firebase/auth';
+import { useEffect, useState } from 'react';
+import {
+    ActivityIndicator,
+    Alert,
+    Image,
+    KeyboardAvoidingView, Platform,
+    Pressable,
+    SafeAreaView,
+    ScrollView,
+    StyleSheet,
+    Text, TextInput,
+    View,
+} from 'react-native';
 import Toast from 'react-native-toast-message';
+import { auth } from '../auth/firebaseConfig';
+import { addRecipe } from '../firebase/add_recipe_data';
 
 export default function NewRecipePage() {
-  const [user, setUser] = useState(null);
   const [checking, setChecking] = useState(true);
   const [loading, setLoading] = useState(false);
 
@@ -24,7 +30,6 @@ export default function NewRecipePage() {
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, (u) => {
-      setUser(u);
       setChecking(false);
       if (!u) router.replace('/connexion');
     });
@@ -188,7 +193,7 @@ export default function NewRecipePage() {
             )}
             {photoUris.length > 0 && (
               <Text style={styles.photoHint}>
-                💡 La 1ère photo est la bannière principale · Ajoutez jusqu'à 5 photos
+                💡 La 1ère photo est la bannière principale · Ajoutez jusqu&apos;à 5 photos
               </Text>
             )}
           </View>
